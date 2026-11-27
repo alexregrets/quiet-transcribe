@@ -26,7 +26,7 @@ Open-source CLI-транскрибер. Установка: `pipx install git+<r
 - Импорт тяжёлых зависимостей (faster_whisper, requests) только внутри фабрики/метода, чтобы `import quiet_transcribe` и `qtr --help` работали без них.
 
 `engines/faster_whisper.py`: опции `model="small"`, `device="cpu"`, `compute_type="int8"`; `vad_filter=True`.
-`engines/groq.py`: порт `~/.claude/skills/transcribe/scripts/transcribe.py` (чанки по 600 с в ogg/opus, `verbose_json`, ретраи 429 по `retry-after`, сдвиг таймкодов на смещение чанка, `prompt` из хвоста предыдущего текста). Опция `model="whisper-large-v3-turbo"`. Без ключа → понятная ошибка, не трейсбек.
+`engines/groq.py`: порт (чанки по 600 с в ogg/opus, `verbose_json`, ретраи 429 по `retry-after`, сдвиг таймкодов на смещение чанка, `prompt` из хвоста предыдущего текста). Опция `model="whisper-large-v3-turbo"`. Без ключа → понятная ошибка, не трейсбек.
 
 `formats.py` (пишет DeepSeek)
 - `to_markdown(t: Transcript, title: str) -> str`

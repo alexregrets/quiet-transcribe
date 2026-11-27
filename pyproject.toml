@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quiet-transcribe"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first CLI transcriber with pluggable engines (faster-whisper, Groq)"
 readme = "README.md"
 license = {text = "MIT"}
@@ -13,6 +13,10 @@ dependencies = ["av>=12", "numpy>=1.24", "faster-whisper>=1.0", "requests>=2.31"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+vosk = ["vosk>=0.3.45"]
+tone = ["sherpa-onnx>=1.12", "scipy>=1.10"]
+record = ["sounddevice>=0.4", "PyAudioWPatch>=0.2.12; sys_platform == 'win32'", "pystray>=0.19", "pynput>=1.7", "Pillow>=10"]
+all = ["quiet-transcribe[vosk,tone,record]"]
 
 [project.scripts]
 qtr = "quiet_transcribe.cli:main_entry"

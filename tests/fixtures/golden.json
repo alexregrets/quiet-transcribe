@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "engine": "fake",
+  "language": "ru",
+  "duration": 3700.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.5,
+      "text": "Привет, это тест.",
+      "speaker": null
+    },
+    {
+      "start": 2.5,
+      "end": 65.25,
+      "text": "Second line",
+      "speaker": "Саша"
+    },
+    {
+      "start": 3661.007,
+      "end": 3662.5,
+      "text": "Третья",
+      "speaker": null
+    }
+  ]
+}

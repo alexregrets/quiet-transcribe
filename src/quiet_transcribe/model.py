@@ -1,5 +1,19 @@
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
+from unicodedata import category
+
+
+_HALLUCINATIONS = {
+    "thank you",
+    "thanks for watching",
+    "thank you for watching",
+    "продолжение следует",
+    "субтитры сделал dimatorzok",
+    "субтитры создавал dimatorzok",
+    "редактор субтитров асемкин корректор аегорова",
+    "you",
+    "bye",
+}
 
 
 @dataclass(frozen=True)
@@ -34,3 +48,21 @@ def normalize_segments(segments: Iterable[Segment], duration: float) -> tuple[Se
         if segment.end > next_segment.start:
             normalized[index] = replace(segment, end=next_segment.start)
     return tuple(normalized)
+
+
+def merge_tracks(tracks: list[tuple[str, Sequence[Segment]]]) -> tuple[Segment, ...]:
+    """Label each track and sort by start, preserving overlaps and track order on ties."""
+    labeled = (replace(segment, speaker=speaker) for speaker, track in tracks for segment in track)
+    return tuple(sorted(labeled, key=lambda segment: segment.start))
+
+
+def drop_hallucinations(segments: Iterable[Segment]) -> list[Segment]:
+    """Drop known filler phrases and phrases with four or more identical words."""
+    result = []
+    for segment in segments:
+        cleaned = "".join(char for char in segment.text.casefold() if not category(char).startswith("P"))
+        words = cleaned.split()
+        if " ".join(words) in _HALLUCINATIONS or (len(words) >= 4 and len(set(words)) == 1):
+            continue
+        result.append(segment)
+    return result
